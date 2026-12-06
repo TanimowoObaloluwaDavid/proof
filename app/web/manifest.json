@@ -1,0 +1,35 @@
+{
+    "name": "Proof — Sourdough Field Notes",
+    "short_name": "Proof",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F2EBDD",
+    "theme_color": "#2F5D63",
+    "description": "A quiet companion for your starter, your formulas, and every loaf that taught you something.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
