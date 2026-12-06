@@ -190,16 +190,20 @@ The result is a familiar failure mode: the loaf is excellent, and nobody knows e
 
 **Formula model**
 
-Given dough weight `W`, hydration `H`, levain percentage `L`, salt percentage `S`:
+Given dough weight `W`, hydration `H`, levain percentage `L`, salt percentage `S`, and a 100%-hydration levain:
 
 ```text
-flour = W / (1 + H + 1.5L + S)
-levain = flour × L
-water = flour × H + levain / 2
-salt = flour × S
+totalFlour = W / (1 + H + S)
+levain = totalFlour × L
+levainFlour = levain / 2
+addedFlour = totalFlour − levainFlour
+addedWater = totalFlour × H − levain / 2
+wholeGrainFlour = totalFlour × G
+whiteFlour = addedFlour − wholeGrainFlour
+salt = totalFlour × S
 ```
 
-The `1.5L` term accounts for the flour and water in a 100%-hydration levain.
+`H` is total hydration: all of the water in the dough divided by all of the flour, including the flour and water inside the levain. `G` is the whole-grain percentage of total flour. The ingredient list shows the added flour and added water, so the bowl weights add up to `W` without double-counting the levain.
 
 ### 8.5 Timeline
 

@@ -236,7 +236,7 @@ class FormulaScreen extends ConsumerWidget {
                 detail: 'base flour',
                 grams: formula.whiteFlour,
                 color: ProofColors.butter,
-                percent: '${100 - wholeGrain}%',
+                percent: '${formula.whiteFlourPercent}%',
               ),
               const Divider(height: 18),
               _IngredientRow(
@@ -244,15 +244,15 @@ class FormulaScreen extends ConsumerWidget {
                 detail: 'stoneground',
                 grams: formula.wholeGrainFlour,
                 color: ProofColors.crust,
-                percent: '$wholeGrain%',
+                percent: '${formula.wholeGrainFlourPercent}%',
               ),
               const Divider(height: 18),
               _IngredientRow(
                 name: 'Water',
-                detail: '24°C',
+                detail: 'added · $hydration% total',
                 grams: formula.water,
                 color: ProofColors.proof,
-                percent: '$hydration%',
+                percent: '${formula.waterPercent}%',
               ),
               const Divider(height: 18),
               _IngredientRow(

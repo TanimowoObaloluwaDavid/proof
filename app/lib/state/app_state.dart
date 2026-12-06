@@ -114,25 +114,34 @@ class Formula {
   final double saltPercent;
   final int starterPercent;
 
-  double get _flourFactor =>
-      1 +
-      (hydration / 100) +
-      (starterPercent / 100 * 1.5) +
-      (saltPercent / 100);
+  double get _flourFactor => 1 + (hydration / 100) + (saltPercent / 100);
 
+  /// Total flour, including the flour inside the levain.
   int get flour => (loafWeight / _flourFactor).round();
 
   int get starter => (flour * starterPercent / 100).round();
 
-  int get water => (flour * hydration / 100 + starter / 2).round();
+  int get levainFlour => (starter / 2).round();
+
+  /// Flour that actually goes into the mixing bowl.
+  int get addedFlour => flour - levainFlour;
+
+  /// Added water, after the water inside the levain is accounted for.
+  int get water => (flour * hydration / 100 - starter / 2).round();
 
   int get salt => (flour * saltPercent / 100).round();
 
   int get wholeGrainFlour => (flour * wholeGrain / 100).round();
 
-  int get whiteFlour => flour - wholeGrainFlour;
+  int get whiteFlour => addedFlour - wholeGrainFlour;
 
-  int get total => flour + water + starter + salt;
+  int get whiteFlourPercent => (whiteFlour / flour * 100).round();
+
+  int get wholeGrainFlourPercent => (wholeGrainFlour / flour * 100).round();
+
+  int get waterPercent => (water / flour * 100).round();
+
+  int get total => addedFlour + water + starter + salt;
 }
 
 class JournalStats {
